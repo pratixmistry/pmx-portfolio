@@ -46,6 +46,21 @@ export default function ContactSection() {
             >
               {availability.primary.label}
             </a>
+            {DATA.resume && (
+              <a
+                href={DATA.resume.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 rounded-full border bg-background/60 px-5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                {DATA.resume.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+                <ArrowUpRight
+                  className="size-3.5 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+                  aria-hidden
+                />
+              </a>
+            )}
             <a
               href={availability.secondary.href}
               target="_blank"

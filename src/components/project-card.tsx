@@ -14,8 +14,8 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      width={1200}
-      height={675}
+      width={800}
+      height={450}
       loading="lazy"
       decoding="async"
       className="w-full h-full object-top object-cover object-contain"
@@ -120,7 +120,7 @@ export function ProjectCard({
             />
           )}
         </div>
-        <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
+        <div className="text-sm flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
           {toParagraphs(description).map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { House, Library } from "lucide-react";
+import { House } from "lucide-react";
 
 export const DATA = {
   name: "Pratik Mistry",
@@ -12,8 +12,9 @@ export const DATA = {
   description:
     "Pratik Mistry is a frontend developer in Ahmedabad, India, with 3+ years building React, TypeScript, and Webflow websites and apps. Open to new frontend roles.",
   summary:
-    "I’m Pratik - a frontend developer who spends most of his time turning designs and ideas into things people can actually use. I’ve spent the last 3+ years working across React, TypeScript, and Webflow, building everything from dashboards to marketing websites. \n\nAway from the screen, I’m usually out riding, exploring somewhere new, chasing good stories, or getting unnecessarily curious about an unreasonable number of things.",
+    "I'm a frontend developer with 3+ years of experience building websites and web applications, mostly for international B2B clients. I work mainly in Webflow, React, Next.js and TypeScript, on everything from marketing sites to enterprise dashboards.\n\nOutside work, I ride motorcycles and travel.",
   avatarUrl: "/picofme.webp",
+  resume: { label: "Resume", href: "/Pratik_Mistry_Resume.pdf" },
   ogImage: "/og.jpg",
   sections: {
     about: { order: 1, enabled: true, label: "About", heading: "About" },
@@ -43,6 +44,13 @@ export const DATA = {
       enabled: true,
       label: "Photos",
       heading: "My Recent Travels",
+      // Shown on the homepage, matched by alt text; the full gallery is on /travel
+      featured: [
+        "Pratik leaning on a motorcycle in riding gear",
+        "Motorcyclist in a red jacket riding beside the sea at sunset",
+        "Sun setting between hills, reflected in a still lake",
+      ],
+      link: { label: "See all photos", href: "/travel" },
     },
     contact: {
       order: 8,
@@ -77,10 +85,11 @@ export const DATA = {
   ],
   skills: [
     {
-      name: "Astro",
+      name: "Webflow",
       iconLight:
-        "https://astro.build/assets/press/astro-icon-light-gradient.svg",
-      iconDark: "https://astro.build/assets/press/astro-icon-dark.svg",
+        "https://cdn.brandfetch.io/id4knLKYsV/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
+      iconDark:
+        "https://cdn.brandfetch.io/id4knLKYsV/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
     },
     {
       name: "React",
@@ -93,7 +102,6 @@ export const DATA = {
       name: "Next.js",
       iconLight:
         "https://vercel.com/vc-ap-b3331f/_next/static/immutable/media/next-js-dark.0c3mvpdl4phk-.svg",
-
       iconDark:
         "https://vercel.com/vc-ap-b3331f/_next/static/immutable/media/next-js-light.14klor1i4ixj-.svg",
     },
@@ -105,21 +113,47 @@ export const DATA = {
         "https://cdn.brandfetch.io/idKX_Hb7va/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
     },
     {
+      name: "JavaScript",
+      iconLight:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg",
+      iconDark:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg",
+    },
+    {
+      name: "HTML",
+      iconLight:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg",
+      iconDark:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg",
+    },
+    {
+      name: "CSS",
+      iconLight:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg",
+      iconDark:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg",
+    },
+    {
+      name: "Tailwind CSS",
+      iconLight:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg",
+      iconDark:
+        "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg",
+    },
+    {
+      name: "Astro",
+      iconLight:
+        "https://astro.build/assets/press/astro-icon-light-gradient.svg",
+      iconDark: "https://astro.build/assets/press/astro-icon-dark.svg",
+    },
+    {
       name: "Node.js",
       iconLight: "https://nodejs.org/static/logos/nodejsHex.svg",
       iconDark: "https://nodejs.org/static/logos/nodejsHex.svg",
     },
-    {
-      name: "Webflow",
-      iconLight:
-        "https://cdn.brandfetch.io/id4knLKYsV/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-      iconDark:
-        "https://cdn.brandfetch.io/id4knLKYsV/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    },
   ],
   navbar: [
     { href: "/", icon: House, label: "Home" },
-    { href: "/blog", icon: Library, label: "Blog" },
   ],
   contact: {
     email: "pratixmistry@gmail.com",
@@ -152,13 +186,19 @@ export const DATA = {
   },
   work: [
     {
+      company: "Mistura Software Technologies",
+      title: "Webflow Developer",
+      logoUrl: "",
+      start: "Jul 2026",
+      end: "Aug 2026",
+    },
+    {
       company: "Bacancy",
       href: "https://www.bacancytechnology.com/",
       badges: [],
       location: "Ahmedabad, IN",
       title: "UI Developer",
-      logoUrl:
-        "https://www.google.com/s2/favicons?domain=bacancytechnology.com&sz=128",
+      logoUrl: "/logos/bacancy.png",
       start: "Oct 2025",
       end: "Jun 2026",
       description:
@@ -194,7 +234,7 @@ export const DATA = {
       href: "https://www.acaiplatform.ai/",
       active: true,
       description:
-        "Marketing website for an upcoming AI Analytics Platform, designed to introduce the product, its capabilities, and the value it brings to modern data teams.",
+        "Marketing site for Advaita Intelligence, an AI analytics platform. Built the frontend in React and TypeScript.",
       technologies: ["React", "TypeScript"],
       image: "/platforms.webp",
     },

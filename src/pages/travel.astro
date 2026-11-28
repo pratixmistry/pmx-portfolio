@@ -1,0 +1,26 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { PhotoGallery } from "@/components/section/photos-section";
+import { DATA } from "@/data/resume";
+---
+
+<Layout
+  title="Travel"
+  description={`Travel photos by ${DATA.name}.`}
+>
+  <section id="travel" class="flex flex-col gap-y-6">
+    <div class="flex flex-col gap-y-2">
+      <a
+        href="/"
+        class="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+      >
+        &larr; Home
+      </a>
+      <h1 class="text-2xl font-semibold tracking-tight">
+        {DATA.sections.photos.heading}
+      </h1>
+    </div>
+    <!-- Static HTML, no hydration needed: the gallery has no interactivity -->
+    <PhotoGallery />
+  </section>
+</Layout>

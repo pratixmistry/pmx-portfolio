@@ -31,7 +31,8 @@ export const GET: APIRoute = () => {
     "",
     ...DATA.work.map(
       (w) =>
-        `- ${w.title}, [${w.company}](${w.href}) (${w.start} - ${w.end ?? DATA.sections.work.presentLabel}): ${w.description}`,
+        `- ${w.title}, ${"href" in w ? `[${w.company}](${w.href})` : w.company} (${w.start} - ${w.end ?? DATA.sections.work.presentLabel})` +
+        ("description" in w ? `: ${w.description}` : ""),
     ),
     "",
     "## Education",

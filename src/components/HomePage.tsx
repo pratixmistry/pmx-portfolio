@@ -1,16 +1,16 @@
 import React from "react";
 import { MotionConfig } from "motion/react";
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import { toParagraphs } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import ContactSection from "@/components/section/contact-section";
 import PhotosSection from "@/components/section/photos-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 
-const BLUR_FADE_DELAY = 0.04;
+const STAGGER = 0.05;
 
 const sectionComponents: Record<string, React.ReactNode> = {
   about: (
@@ -24,13 +24,11 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
           </div>
         </div>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <div className="prose max-w-full text-pretty sm:text-lg leading-snug text-muted-foreground dark:prose-invert text-justify">
-            {toParagraphs(DATA.summary).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </BlurFade>
+        <div className="prose max-w-full text-pretty sm:text-lg leading-snug text-muted-foreground dark:prose-invert">
+          {toParagraphs(DATA.summary).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </div>
     </section>
   ),
@@ -45,7 +43,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
           </div>
         </div>
-        <BlurFade delay={BLUR_FADE_DELAY * 6}>
+        <BlurFade>
           <WorkSection />
         </BlurFade>
       </div>
@@ -66,7 +64,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
           {DATA.education.map((education, index) => (
             <BlurFade
               key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + index * 0.05}
+              delay={index * STAGGER}
             >
               <div className="flex items-center gap-x-3 justify-between group">
                 <div className="flex items-center gap-x-3 flex-1 min-w-0">
@@ -92,7 +90,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                <div className="flex items-center gap-1 text-sm tabular-nums text-muted-foreground text-right flex-none">
                   <span>
                     {education.start} - {education.end}
                   </span>
@@ -115,33 +113,31 @@ const sectionComponents: Record<string, React.ReactNode> = {
             <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
           </div>
         </div>
-        <div className="flex flex-wrap gap-4">
+        <ul className="flex flex-wrap gap-2">
           {DATA.skills.map((skill, id) => (
-            <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-              <div className="rounded-xl h-12 w-12 group relative inline-flex justify-center">
-                <span className="block dark:hidden">
+            <li key={skill.name}>
+              <BlurFade delay={id * 0.03}>
+                <span className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm font-medium">
                   <img
                     src={skill.iconDark}
                     alt=""
-                    className="w-full h-full object-contain"
+                    width={20}
+                    height={20}
+                    className="size-5 object-contain dark:hidden"
                   />
-                </span>
-
-                <span className="hidden dark:block">
                   <img
                     src={skill.iconLight}
                     alt=""
-                    className="w-full h-full object-contain"
+                    width={20}
+                    height={20}
+                    className="hidden size-5 object-contain dark:block"
                   />
-                </span>
-                <span className="absolute bottom-full left-1/2 z-20 mb-3 -translate-x-1/2 whitespace-nowrap rounded bg-primary px-3 py-1.5 text-xs font-medium text-background opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none">
                   {skill.name}
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-primary"></div>
                 </span>
-              </div>
-            </BlurFade>
+              </BlurFade>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   ),
@@ -149,7 +145,7 @@ const sectionComponents: Record<string, React.ReactNode> = {
   photos: <PhotosSection />,
   contact: (
     <section id="contact">
-      <BlurFade delay={BLUR_FADE_DELAY * 16}>
+      <BlurFade>
         <ContactSection />
       </BlurFade>
     </section>
@@ -167,36 +163,28 @@ export default function HomePage() {
       <div className="min-h-dvh flex flex-col gap-12 sm:gap-14 relative">
         <section id="hero">
           <div className="mx-auto w-full max-w-2xl space-y-6">
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-31 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage
-                  alt={DATA.name}
-                  src={DATA.avatarUrl}
-                  className="object-cover"
-                />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
-            <div className="gap-2 gap-y-6 flex  md:flex-row justify-between items-center">
+            <Avatar className="size-24 md:size-31 border rounded-full shadow-lg ring-4 ring-muted">
+              <AvatarImage
+                alt={DATA.name}
+                src={DATA.avatarUrl}
+                className="object-cover"
+              />
+              <AvatarFallback>{DATA.initials}</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-4">
               <div className="gap-1 flex flex-col">
-                <BlurFadeText
-                  as="h1"
-                  delay={BLUR_FADE_DELAY}
-                  className="font-bold text-3xl sm:text-4xl lg:text-3xl tracking-tight"
-                  yOffset={8}
-                  text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-                />
-                <BlurFadeText
-                  className="text-muted-foreground max-w-[600px] "
-                  delay={BLUR_FADE_DELAY}
-                  text={DATA.designation}
-                />
+                <h1 className="font-bold text-3xl sm:text-4xl lg:text-3xl tracking-tight">
+                  {`Hi, I'm ${DATA.name.split(" ")[0]}`}
+                </h1>
+                <p className="text-muted-foreground max-w-[600px]">
+                  {DATA.designation}
+                </p>
               </div>
-              <BlurFade delay={BLUR_FADE_DELAY}>
+              <div className="flex flex-wrap items-center gap-2">
                 {DATA.sections.contact.availability ? (
                   <a
                     href="#contact"
-                    className="inline-flex bg-primary rounded-full px-4 py-2 text-background font-medium"
+                    className="inline-flex bg-primary rounded-full px-4 py-2 text-background font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     {DATA.sections.contact.availability.primary.label}
                   </a>
@@ -210,7 +198,22 @@ export default function HomePage() {
                     Follow on X
                   </a>
                 )}
-              </BlurFade>
+                {DATA.resume && (
+                  <a
+                    href={DATA.resume.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 rounded-full border bg-background/60 px-4 py-2 font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    {DATA.resume.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                    <ArrowUpRight
+                      className="size-4 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+                      aria-hidden
+                    />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </section>
