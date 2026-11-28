@@ -26,12 +26,13 @@ export const GET: APIRoute = () => {
     ...(availability ? [`- Availability: ${availability.status}`] : []),
     `- Email: ${DATA.contact.email}`,
     `- Website: ${CONFIG.site.url}`,
+    ...(DATA.resume ? [`- Resume (PDF): ${CONFIG.site.url}${DATA.resume.href}`] : []),
     "",
     "## Work experience",
     "",
     ...DATA.work.map(
       (w) =>
-        `- ${w.title}, ${"href" in w ? `[${w.company}](${w.href})` : w.company} (${w.start} - ${w.end ?? DATA.sections.work.presentLabel})` +
+        `- ${w.title}, [${w.company}](${w.href}) (${w.start} - ${w.end ?? DATA.sections.work.presentLabel})` +
         ("description" in w ? `: ${w.description}` : ""),
     ),
     "",

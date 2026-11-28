@@ -10,7 +10,7 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/ahmedabad",
   // Meta description for search and AI answers: who, where, what, availability (~155 chars)
   description:
-    "Pratik Mistry is a frontend developer in Ahmedabad, India, with 3+ years building React, TypeScript, and Webflow websites and apps. Open to new frontend roles.",
+    "Pratik Mistry is a frontend and Webflow developer in Ahmedabad, India, with 3+ years building websites and web apps for B2B clients. Open to new roles.",
   summary:
     "I'm a frontend developer with 3+ years of experience building websites and web applications, mostly for international B2B clients. I work mainly in Webflow, React, Next.js and TypeScript, on everything from marketing sites to enterprise dashboards.\n\nOutside work, I ride motorcycles and travel.",
   avatarUrl: "/picofme.webp",
